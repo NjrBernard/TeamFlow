@@ -1,14 +1,12 @@
 <?php
- 
- 
-// A NE JAMAIS COMMIT PAR MESURE DE SECURITE
+// Les valeurs viennent des variables d'environnement (voir .env.example)
 return [
     'db' => [
-        'host' => 'mysql',
-        'port' => 3306,
-        'db' => 'nutrition',
-        'user' => 'amm',
-        'pass' => 'amm',
+        'host' => getenv('DB_HOST') ?: 'mysql',
+        'port' => (int) (getenv('DB_PORT') ?: 3306),
+        'db' => getenv('DB_NAME') ?: 'nutrition',
+        'user' => getenv('DB_USER') ?: 'amm',
+        'pass' => getenv('DB_PASSWORD') ?: '',
         'charset' => 'utf8mb4',
     ]
 ];
